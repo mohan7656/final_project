@@ -1,0 +1,22 @@
+{% extends "home.html" %}
+
+  {% block content %}
+  <h1 style="margin-bottom:30px; ">{{categorie.category_name}} category</h1>
+  {% if articles %}
+    {% for i in articles %}
+       <div class="blog-post">
+          <a href="{% url "single article" i.slug %}" style="color:black; "><h1 class="blog-post-title">{{i.title}}</h1></a>
+          <p class="blog-post-meta">{{i.created_at}} <a href="#">{{i.author}} </a></p>
+          {% comment %} <img src="{{i.image.url}}" alt="" width="50%" style="margin-left: 22%; margin-top: 2em; margin-bottom: 2em;" > {% endcomment %}
+          <p>{{i.short_discription}}</p>
+
+          <p>{{i.detail_discription |truncatewords:40 }}</p>
+
+        </div>
+
+    {% endfor %}
+
+    {% else %}
+        <h3 style="text-align: center; padding: 100px; ">No articles are avaliable👎😒</h3>
+  {% endif %}
+  {% endblock content %}
